@@ -1,0 +1,57 @@
+# 豆包App - 定位策略配置
+# 优先用 accessibility_id / id，OCR作为兜底
+
+app:
+  package: "com.lark.doubao"
+  activity: "com.ss.android.lark.doubao.launch.DoubaoLaunchActivity"
+
+# 全局文本常量 - 方便维护
+texts:
+  tab_home: "首页"
+  tab_discover: "发现"
+  tab_me: "我的"
+  input_placeholder: "输入你想问的问题"
+  send_button: "发送"
+  settings: "设置"
+
+# 页面元素定位 (优先级: id > accessibility > xpath > text)
+pages:
+  splash:
+    skip_btn:
+      id: "com.lark.doubao:id/skip_btn"
+      text: "跳过"
+
+  home:
+    search_input:
+      accessibility_id: "搜索"
+      xpath: '//android.widget.EditText[@resource-id="com.lark.doubao:id/search_et"]'
+    chat_input:
+      id: "com.lark.doubao:id/input_et"
+      text: "输入你想问的问题"
+    send_btn:
+      id: "com.lark.doubao:id/send_btn"
+      accessibility_id: "发送"
+    tab_home:
+      xpath: '//android.widget.TextView[@text="首页"]'
+    tab_discover:
+      xpath: '//android.widget.TextView[@text="发现"]'
+    tab_me:
+      xpath: '//android.widget.TextView[@text="我的"]'
+
+  chat:
+    message_list:
+      id: "com.lark.doubao:id/rv_messages"
+    last_message:
+      xpath: '(//android.widget.TextView[contains(@resource-id,"message_text")])[last()]'
+    input_box:
+      id: "com.lark.doubao:id/input_et"
+    stop_btn:
+      id: "com.lark.doubao:id/stop_btn"
+      text: "停止"
+
+  me:
+    avatar:
+      id: "com.lark.doubao:id/iv_avatar"
+    settings_btn:
+      accessibility_id: "设置"
+      text: "设置"

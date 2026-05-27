@@ -1,0 +1,78 @@
+# ══════════════════════════════════════════════════════════════
+# App-Auto Framework 配置
+# 支持 Android + iOS 双端
+# ══════════════════════════════════════════════════════════════
+
+# ─── 平台选择 ────────────────────────────────────────────────
+# "android" 或 "ios"
+platform: "android"
+
+# ─── Appium 配置 ─────────────────────────────────────────────
+appium:
+  server: "http://127.0.0.1:4723"
+
+# ─── Android 设备配置 ────────────────────────────────────────
+android:
+  automation_name: "UiAutomator2"
+  device_name: "emulator-5554"        # adb devices 获取
+  platform_version: "14"              # Android 版本
+  no_reset: false
+  new_command_timeout: 300
+  auto_grant_permissions: true
+  skip_server_installation: false
+
+# ─── iOS 设备配置 ────────────────────────────────────────────
+ios:
+  automation_name: "XCUITest"
+  device_name: "iPhone 15"            # 或 xcrun simctl list 获取
+  platform_version: "17.0"            # iOS 版本
+  udid: ""                            # 设备UDID (真机必填, 模拟器可空)
+  xcode_org_id: ""                    # Xcode Team ID (真机必填)
+  xcode_signing_id: "iPhone Developer"
+  wda_local_port: 8100                # WebDriverAgent 端口
+  use_new_wda: false                  # 是否重装WDA
+  show_xcode_log: false
+  no_reset: false
+  new_command_timeout: 300
+
+# ─── OCR 配置 ────────────────────────────────────────────────
+ocr:
+  engine: "rapid"                     # rapid / tesseract
+  confidence_threshold: 0.6
+  languages: "ch"
+  use_det: true
+  use_cls: true
+  use_rec: true
+
+# ─── 超时配置 (秒) ──────────────────────────────────────────
+timeouts:
+  implicit_wait: 10
+  explicit_wait: 15
+  ocr_wait: 8
+  page_load: 30
+  retry_count: 3
+  retry_interval: 1
+
+# ─── 截图配置 ────────────────────────────────────────────────
+screenshot:
+  on_failure: true
+  on_ocr_action: true
+  save_dir: "screenshots"
+  quality: 80
+
+# ─── 报告配置 ────────────────────────────────────────────────
+report:
+  type: "allure"
+  save_dir: "reports"
+
+# ─── 日志配置 ────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  file: "logs/app-auto.log"
+  rotation: "10 MB"
+  retention: "7 days"
+
+# ─── LLM 配置 ────────────────────────────────────────────────
+llm:
+  enabled: true
+  default_provider: "mimo"
